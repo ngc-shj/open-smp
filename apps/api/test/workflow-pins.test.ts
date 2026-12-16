@@ -150,3 +150,20 @@ describe('C32 acceptance: every GitHub Action is pinned to a commit SHA', () => 
     expect(PINNED.test(line)).toBe(true);
   });
 });
+
+// SC69's manifest names steps by what the jobs API reports. An unnamed `uses:`
+// step is reported as "Run owner/repo@<sha>", so listing one there freezes the
+// SHA into the manifest: every Dependabot bump then reads as "did not run" and
+// reds the audit job on a PR that changed nothing but the pin. Named steps keep
+// the manifest stable across bumps; this keeps it that way.
+describe('SC69 manifest: no entry is pinned to an action SHA', () => {
+  it('every manifest step name is independent of the action version', async () => {
+    const manifestPath = path.join(import.meta.dirname, '..', '..', '..', '.github', 'ci-executed-manifest.json');
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as Record<string, string[]>;
+    const steps = Object.values(manifest).flat();
+    expect(steps.length).toBeGreaterThan(0);
+
+    const shaBound = steps.filter((step) => /@[0-9a-f]{40}\b/.test(step));
+    expect(shaBound, `name these steps in ci.yml instead: ${JSON.stringify(shaBound)}`).toEqual([]);
+  });
+});

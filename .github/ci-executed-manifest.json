@@ -1,8 +1,8 @@
 {
   "checks": [
-    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-    "Run pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271",
-    "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+    "Check out the repository",
+    "Set up pnpm",
+    "Set up Node.js",
     "Run pnpm install --frozen-lockfile",
     "Run pnpm lint",
     "Run pnpm typecheck",
@@ -10,16 +10,16 @@
     "Every assigned test file is inside a typecheck program"
   ],
   "integration": [
-    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-    "Run pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271",
-    "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+    "Check out the repository",
+    "Set up pnpm",
+    "Set up Node.js",
     "Run pnpm install --frozen-lockfile",
     "Run pnpm test:integration"
   ],
   "compose-smoke": [
-    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-    "Run pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271",
-    "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+    "Check out the repository",
+    "Set up pnpm",
+    "Set up Node.js",
     "Run pnpm install --frozen-lockfile",
     "Build and start the stack",
     "Every built image carries every workspace manifest",
